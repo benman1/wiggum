@@ -365,6 +365,23 @@ independent ceilings and under-sizing either one ends the run early:
 | `--max-iterations` | how many **tasks** it may attempt | `open × 2 + 3` (below) |
 | `watch --timeout` | how long **you** wait, in seconds | the plan's realistic wall clock, generously |
 
+**A watcher on a wiggum run lasts at least 30 minutes, and 60 where the tool allows.**
+Added 2026-12-11 (Ben): *"I want to make sure that they are at least 1 hour or 30 minutes, never shorter for wiggum."*
+A run is hours long and a watcher that expires after five minutes leaves it unattended, so an
+unwatched stall or abort goes unseen.
+
+* `wiggum watch <plan> --timeout` is **never under 1800** (30 minutes). Use 3600 or more for any
+  plan with more than a handful of tasks.
+* A `Monitor` on a run sets `timeout_ms` to the maximum. The tool caps it at 1,800,000 ms (30
+  minutes), so that is the floor and the ceiling: set it, and **re-arm the monitor the moment its
+  expiry notice arrives**, every time, until the run has ended. The default of 300,000 ms (5 minutes)
+  is never used for a wiggum run.
+* A watch that ends because it timed out, while the run is still live, is re-armed in the same turn.
+  It is not a result.
+* A monitor reports every state change of every run in play (one line per change in state or task
+  tally, plus the terminal states `complete`, `incomplete`, `stalled`, `aborted`), so a quiet watcher
+  means the runs have not changed, not that nothing is watching.
+
 Setting a six-hour `--timeout` on a 25-iteration budget for a 35-task plan is
 incoherent: the wall clock is irrelevant once the iteration ceiling stops the run
 two-thirds through. Compute the iteration budget from the plan, then set a timeout
