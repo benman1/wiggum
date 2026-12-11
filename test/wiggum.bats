@@ -2368,12 +2368,6 @@ EOF
     diff <(wiggum_skill_content) .agents/skills/wiggum/SKILL.md
 }
 
-@test "wiggum_skill_content: the committed shared copy stays in sync" {
-    local root
-    root="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
-    diff <(wiggum_skill_content) "$root/.agents/skills/wiggum/SKILL.md"
-}
-
 @test "run_init: aborts on existing .wiggumrc when user says no" {
     echo "old" > .wiggumrc
     INIT_PRESET="node"
@@ -7405,8 +7399,8 @@ inode_of() {
     mkdir -p "$HOME"
     local src="$TEST_DIR/src" prefix="$TEST_DIR/prefix"
     make_install_source "$src" "echo from-test"
-    mkdir -p "$src/.agents/skills/wiggum"
-    printf 'shared skill\n' > "$src/.agents/skills/wiggum/SKILL.md"
+    mkdir -p "$src/.claude/skills/wiggum"
+    printf 'shared skill\n' > "$src/.claude/skills/wiggum/SKILL.md"
 
     WIGGUM_PREFIX="$prefix" bash "$src/install.sh" >/dev/null
 
