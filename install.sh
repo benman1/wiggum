@@ -136,8 +136,10 @@ if [[ -f "$SKILL_SRC" ]]; then
     echo "Installed /wiggum skill to $SKILL_DIR/SKILL.md"
 fi
 
+# One committed skill file serves both agent families; `wiggum init` writes the
+# same text to .agents/ in a project from wiggum_skill_content.
 SHARED_SKILL_DIR="$HOME/.agents/skills/wiggum"
-SHARED_SKILL_SRC="$SOURCE_DIR/.agents/skills/wiggum/SKILL.md"
+SHARED_SKILL_SRC="$SKILL_SRC"
 if [[ -f "$SHARED_SKILL_SRC" ]]; then
     mkdir -p "$SHARED_SKILL_DIR"
     install_file "$SHARED_SKILL_SRC" "$SHARED_SKILL_DIR/SKILL.md"
